@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Cropstead</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-box">
+
+            <h1>Cropstead Dashboard</h1>
+
+            <h2>Welcome, {{ user_name }}!</h2>
+
+            {% if role == "farmer" %}
+
+                <p>You are logged in as a Farmer.</p>
+
+                <p>
+                    You can browse agricultural products,
+                    add products to your cart and place orders.
+                </p>
+
+                <a href="/products" class="primary-btn form-btn">
+                    Browse Products
+                </a>
+
+                <a href="/cart" class="primary-btn form-btn">
+                    My Cart
+                </a>
+
+                <a href="/my-orders" class="primary-btn form-btn">
+                    My Orders
+                </a>
+
+            {% elif role == "shop_owner" %}
+
+                <p>You are logged in as a Shop Owner.</p>
+
+                <p>
+                    You can manage your products,
+                    inventory and sales.
+                </p>
+
+                <a href="/manage-products" class="primary-btn form-btn">
+                    Manage Products
+                </a>
+                <a href="/shop-orders" class="primary-btn form-btn">
+                 Manage Orders
+                </a>
+            {% endif %}
+
+            <a href="/" class="primary-btn form-btn">
+                Home
+            </a>
+
+            <a href="/logout" class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

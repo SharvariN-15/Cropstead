@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Cropstead</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="cart-header">
+    <h1>Cropstead Admin</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="admin-container">
+
+    <h2>Administrator Dashboard</h2>
+    <p>Overview of Cropstead marketplace activity.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if stats %}
+
+    <div class="admin-stat-grid">
+
+        <div class="admin-stat-card">
+            <h3>Total Farmers</h3>
+            <p>{{ stats.total_farmers }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Shop Owners</h3>
+            <p>{{ stats.total_shop_owners }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Total Products</h3>
+            <p>{{ stats.total_products }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Total Orders</h3>
+            <p>{{ stats.total_orders }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Total Order Value</h3>
+            <p>₹{{ "%.2f"|format(stats.total_order_value) }}</p>
+        </div>
+
+        <div class="admin-stat-card">
+            <h3>Completed Payments</h3>
+            <p>₹{{ "%.2f"|format(stats.completed_payments) }}</p>
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <section class="admin-report-section">
+
+        <h2>Recent Orders</h2>
+
+        {% if recent_orders %}
+
+        <div class="cart-table-wrapper">
+            <table class="cart-table">
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Farmer</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for order in recent_orders %}
+                    <tr>
+                        <td>#{{ order.Order_ID }}</td>
+                        <td>{{ order.Customer_Name }}</td>
+                        <td>{{ order.Order_Date }}</td>
+                        <td>₹{{ "%.2f"|format(order.Total_Amount) }}</td>
+                        <td>{{ order.Order_Status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+            <p>No orders have been placed yet.</p>
+        {% endif %}
+
+    </section>
+
+    <section class="admin-report-section">
+
+        <h2>Payment Reports</h2>
+
+        {% if payment_reports %}
+
+        <div class="cart-table-wrapper">
+            <table class="cart-table">
+
+                <thead>
+                    <tr>
+                        <th>Payment Method</th>
+                        <th>Number of Payments</th>
+                        <th>Total Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for payment in payment_reports %}
+                    <tr>
+                        <td>{{ payment.Payment_Mode }}</td>
+                        <td>{{ payment.payment_count }}</td>
+                        <td>₹{{ "%.2f"|format(payment.total_amount) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+            <p>No payment records available.</p>
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer class="cart-footer">
+    <p>© 2026 Cropstead. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
+
+/* STEP 13: ADMIN DASHBOARD */
+
+.admin-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    min-height: 500px;
+}
+
+.admin-container h2 {
+    color: #245c36;
+    margin-bottom: 12px;
+}
+
+.admin-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.admin-stat-card {
+    background: #f1f7f0;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #dce9dc;
+}
+
+.admin-stat-card h3 {
+    color: #245c36;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.admin-stat-card p {
+    color: #287a43;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.admin-report-section {
+    margin: 35px 0;
+}
+
+.admin-report-section h2 {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 750px) {
+    .admin-stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .admin-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}

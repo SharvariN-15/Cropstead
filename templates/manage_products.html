@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products - Cropstead</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="management-container">
+
+        <div class="management-header">
+            <div>
+                <h1>Manage Products</h1>
+                <p>Add and manage your agricultural products.</p>
+            </div>
+
+            <a href="/products/add" class="primary-btn">+ Add Product</a>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="table-container">
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price (₹)</th>
+                        <th>Stock</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for product in products %}
+                    <tr>
+                        <td>{{ product.Product_ID }}</td>
+                        <td>{{ product.Product_Name }}</td>
+                        <td>{{ product.Category_Name or "Uncategorized" }}</td>
+                        <td>₹{{ "%.2f"|format(product.Price) }}</td>
+                        <td>{{ product.Quantity }}</td>
+                        <td>{{ product.Description or "-" }}</td>
+
+                        <td>
+                            <a class="edit-btn"
+                               href="/products/edit/{{ product.Product_ID }}">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="/products/delete/{{ product.Product_ID }}"
+                                  <form method="POST"
+      action="/products/delete/{{ product.Product_ID }}">
+    <button type="submit" class="delete-btn">Delete</button>
+</form>>
+
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            No products added yet. Click Add Product to begin.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

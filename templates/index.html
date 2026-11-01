@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cropstead | Agricultural Marketplace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Cropstead<span>.</span></div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/register" class="register-btn">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="tagline">GROW BETTER, GROW TOGETHER</p>
+
+                <h1>Your Farming Needs,<br>
+                    <span>All in One Place.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Cropstead connects farmers with agricultural shops.
+                    Explore quality seeds, fertilizers, pesticides and
+                    farming tools at competitive prices.
+                </p>
+
+                <a href="/products" class="primary-btn">Explore Products</a>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <p class="section-tag">WELCOME TO CROPSTEAD</p>
+            <h2>Making Agriculture Easier</h2>
+
+            <p>
+                Cropstead is an online agricultural marketplace designed
+                to connect farmers and shop owners. Farmers can explore
+                products, compare prices and place orders, while shop
+                owners can manage their products and inventory easily.
+            </p>
+        </section>
+
+        <section class="categories" id="categories">
+            <p class="section-tag">WHAT WE OFFER</p>
+            <h2>Explore Our Categories</h2>
+
+            <div class="category-container">
+
+                <div class="category-card">
+                    <div class="category-icon">🌱</div>
+                    <h3>Seeds</h3>
+                    <p>Quality seeds for better crop growth.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🌿</div>
+                    <h3>Fertilizers</h3>
+                    <p>Essential nutrients for healthy crops.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🛡️</div>
+                    <h3>Pesticides</h3>
+                    <p>Products to protect your crops.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🚜</div>
+                    <h3>Farming Tools</h3>
+                    <p>Useful equipment for everyday farming.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Why Choose Cropstead?</h2>
+
+            <div class="feature-container">
+                <div>
+                    <h3>Easy Shopping</h3>
+                    <p>Browse agricultural products in one place.</p>
+                </div>
+
+                <div>
+                    <h3>Inventory Management</h3>
+                    <p>Shop owners can manage product stock.</p>
+                </div>
+
+                <div>
+                    <h3>Order Management</h3>
+                    <p>Track and manage customer orders.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2>Grow With Cropstead</h2>
+            <p>A better way to connect farmers and agricultural shops.</p>
+            <a href="/register" class="primary-btn">Join Cropstead</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Cropstead. All Rights Reserved.</p>
+        <p>Connecting Farmers & Agricultural Shops.</p>
+    </footer>
+
+</body>
+</html>

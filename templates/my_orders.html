@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Cropstead</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="cart-header">
+    <h1>Cropstead</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">My Cart</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="orders-container">
+
+    <h2>My Orders</h2>
+    <p>View your previous Cropstead purchases here.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <div class="order-heading">
+                <h3>Order #{{ order.Order_ID }}</h3>
+
+                <span class="order-status">
+                    {{ order.Order_Status }}
+                </span>
+            </div>
+
+            <p>
+                <strong>Order Date:</strong>
+                {{ order.Order_Date }}
+            </p>
+
+            <h4>Products</h4>
+
+            <div class="order-items">
+
+                {% for item in order.items %}
+
+                <div class="order-item">
+                    <span>{{ item.Product_Name }}</span>
+
+                    <span>
+                        {{ item.Quantity }} ×
+                        ₹{{ "%.2f"|format(item.Price) }}
+                    </span>
+
+                    <strong>
+                        ₹{{ "%.2f"|format(item.Subtotal) }}
+                    </strong>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="order-payment">
+
+                <p>
+                    <strong>Total Amount:</strong>
+                    ₹{{ "%.2f"|format(order.Total_Amount) }}
+                </p>
+
+                <p>
+                    <strong>Payment Method:</strong>
+                    {{ order.Payment_Mode or "Not Available" }}
+                </p>
+
+                <p>
+                    <strong>Payment Status:</strong>
+                    {{ order.Payment_Status or "Not Available" }}
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-cart">
+            <h3>No Orders Found</h3>
+            <p>You have not placed any orders yet.</p>
+
+            <a href="/products" class="continue-btn">
+                Browse Products
+            </a>
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer class="cart-footer">
+    <p>© 2026 Cropstead. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

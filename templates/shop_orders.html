@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Orders - Cropstead</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="cart-header">
+    <h1>Cropstead</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/manage-products">Manage Products</a>
+        <a href="/shop-orders">Orders</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="orders-container">
+
+    <h2>Customer Orders</h2>
+
+    <p>View and manage orders for your products.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <div class="order-heading">
+
+                <h3>Order #{{ order.Order_ID }}</h3>
+
+                <span class="order-status">
+                    {{ order.Order_Status }}
+                </span>
+
+            </div>
+
+            <h4>Farmer Details</h4>
+
+            <p>
+                <strong>Name:</strong>
+                {{ order.Customer_Name }}
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                {{ order.Customer_Phone }}
+            </p>
+
+            <p>
+                <strong>Address:</strong>
+                {{ order.Customer_Address }}
+            </p>
+
+            <p>
+                <strong>Order Date:</strong>
+                {{ order.Order_Date }}
+            </p>
+
+            <h4>Ordered Products</h4>
+
+            <div class="order-items">
+
+                {% for item in order.items %}
+
+                <div class="order-item">
+
+                    <span>{{ item.Product_Name }}</span>
+
+                    <span>
+                        Quantity: {{ item.Quantity }}
+                    </span>
+
+                    <strong>
+                        ₹{{ "%.2f"|format(item.Subtotal) }}
+                    </strong>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="order-payment">
+
+                <p>
+                    <strong>Order Total:</strong>
+                    ₹{{ "%.2f"|format(order.Total_Amount) }}
+                </p>
+
+            </div>
+
+            <form method="POST"
+                  action="{{ url_for('update_order_status', order_id=order.Order_ID) }}"
+                  class="status-form">
+
+                <label>Update Order Status:</label>
+
+                <select name="order_status" required>
+
+                    <option value="Pending"
+                        {% if order.Order_Status == "Pending" %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                    <option value="Confirmed"
+                        {% if order.Order_Status == "Confirmed" %}selected{% endif %}>
+                        Confirmed
+                    </option>
+
+                    <option value="Shipped"
+                        {% if order.Order_Status == "Shipped" %}selected{% endif %}>
+                        Shipped
+                    </option>
+
+                    <option value="Delivered"
+                        {% if order.Order_Status == "Delivered" %}selected{% endif %}>
+                        Delivered
+                    </option>
+
+                    <option value="Cancelled"
+                        {% if order.Order_Status == "Cancelled" %}selected{% endif %}>
+                        Cancelled
+                    </option>
+
+                </select>
+
+                <button type="submit" class="add-cart-btn">
+                    Update Status
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-cart">
+
+            <h3>No Orders Found</h3>
+
+            <p>You have not received any orders yet.</p>
+
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer class="cart-footer">
+    <p>© 2026 Cropstead. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

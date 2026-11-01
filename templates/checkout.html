@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Cropstead</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="cart-header">
+    <h1>Cropstead</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">My Cart</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<main class="checkout-container">
+
+    <h2>Order Checkout</h2>
+
+    <h3>Order Summary</h3>
+
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.Product_Name }}</td>
+                <td>₹{{ "%.2f"|format(item.Price) }}</td>
+                <td>{{ item.Quantity }}</td>
+                <td>₹{{ "%.2f"|format(item.Subtotal) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="cart-total">
+        <h3>Total Amount: ₹{{ "%.2f"|format(total) }}</h3>
+    </div>
+
+    <form method="POST" action="{{ url_for('checkout') }}"
+          class="payment-form">
+
+        <h3>Select Payment Method</h3>
+
+        <label>
+            <input type="radio" name="payment_mode"
+                   value="COD" required>
+            Cash on Delivery (COD)
+        </label>
+
+        <label>
+            <input type="radio" name="payment_mode"
+                   value="Pay at Shop">
+            Pay at Shop
+        </label>
+
+        <label>
+            <input type="radio" name="payment_mode"
+                   value="Online">
+            Online Payment
+        </label>
+
+        <button type="submit" class="add-cart-btn">
+            Place Order
+        </button>
+
+    </form>
+
+</main>
+
+<footer class="cart-footer">
+    <p>© 2026 Cropstead. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

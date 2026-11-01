@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Cropstead</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Cropstead<span>.</span></div>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/cart">My Cart</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <a href="/cart">My Cart</a>
+            </ul>
+
+            <div class="nav-buttons">
+                {% if session.get("user_id") %}
+                    <a href="/logout" class="login-btn">Logout</a>
+                {% else %}
+                    <a href="/login" class="login-btn">Login</a>
+                    <a href="/register" class="register-btn">Register</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main class="shop-page">
+
+        <div class="shop-heading">
+            <p class="section-tag">CROPSTEAD MARKETPLACE</p>
+            <h1>Explore Agricultural Products</h1>
+            <p>Find quality farming products from different agricultural shops.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="GET" action="/products" class="filter-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search products..."
+                value="{{ search }}"
+            >
+
+            <select name="category">
+                <option value="">All Categories</option>
+
+                {% for category in categories %}
+                    <option
+                        value="{{ category.Category_ID }}"
+                        {% if selected_category|string == category.Category_ID|string %}selected{% endif %}
+                    >
+                        {{ category.Category_Name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="sort">
+                <option value="name" {% if selected_sort == "name" %}selected{% endif %}>
+                    Sort by Name
+                </option>
+
+                <option value="price_low" {% if selected_sort == "price_low" %}selected{% endif %}>
+                    Price: Low to High
+                </option>
+
+                <option value="price_high" {% if selected_sort == "price_high" %}selected{% endif %}>
+                    Price: High to Low
+                </option>
+
+                <option value="stock" {% if selected_sort == "stock" %}selected{% endif %}>
+                    Available Stock
+                </option>
+            </select>
+
+            <button type="submit" class="primary-btn">Search</button>
+
+            <a href="/products" class="reset-btn">Reset</a>
+
+        </form>
+
+        <div class="results-heading">
+            <h2>Available Products</h2>
+            <p>{{ products|length }} product(s) found</p>
+        </div>
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+                <div class="market-product-card">
+
+                    <div class="market-product-icon">🌱</div>
+
+                    <div class="product-information">
+
+                        <span class="product-category">
+                            {{ product.Category_Name or "Other" }}
+                        </span>
+
+                        <h3>{{ product.Product_Name }}</h3>
+
+                        <p class="shop-name">
+                            Shop: {{ product.Shop_Name or "Agricultural Shop" }}
+                        </p>
+
+                        <p class="product-description">
+                            {{ product.Description or "Quality agricultural product." }}
+                        </p>
+
+                        <h2 class="product-price">
+                            ₹{{ "%.2f"|format(product.Price) }}
+                        </h2>
+
+            {% if product.Quantity > 0 %}
+                <p class="stock-available">
+                    Stock: {{ product.Quantity }}
+                </p>
+
+                {% if session.get('role') == 'farmer' %}
+                <form action="{{ url_for('add_to_cart', product_id=product.Product_ID) }}"
+                    method="POST" class="add-cart-form">
+
+                    <label>Quantity:</label>
+
+                    <input type="number"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        max="{{ product.Quantity }}"
+                        required>
+
+                    <button type="submit" class="add-cart-btn">
+                        Add to Cart
+                    </button>
+                </form>
+                {% endif %}
+
+            {% else %}
+                <p class="stock-unavailable">Out of Stock</p>
+            {% endif %}
+
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="no-products">
+                    <h2>No Products Found</h2>
+                    <p>Try another product name or category.</p>
+                    <a href="/products" class="primary-btn">View All Products</a>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="back-home">
+            <a href="/">← Back to Home</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Cropstead. All Rights Reserved.</p>
+        <p>Connecting Farmers & Agricultural Shops.</p>
+    </footer>
+
+</body>
+</html>
