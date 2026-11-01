@@ -992,7 +992,52 @@ footer {
         flex-direction: column;
         align-items: stretch;
     }
+/* Mobile responsive Manage Products page */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
 
+.product-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+@media (max-width: 768px) {
+    .management-container {
+        width: 100%;
+        padding: 12px;
+        box-sizing: border-box;
+    }
+
+    .management-header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .management-header h1 {
+        font-size: 24px;
+    }
+
+    .management-header .primary-btn {
+        display: inline-block;
+    }
+
+    .table-container {
+        margin-top: 15px;
+    }
+
+    .product-table th,
+    .product-table td {
+        padding: 10px;
+        white-space: nowrap;
+        font-size: 13px;
+    }
+}
     .status-form select,
     .status-form button {
         width: 100%;

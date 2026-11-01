@@ -64,6 +64,15 @@
                     required
                 >
 
+                <label>Unit</label>
+                <input
+                    type="text"
+                    name="unit"
+                    value="{{ product.Unit if product else '' }}"
+                    placeholder="e.g. kg, litre, piece"
+                    required
+                >
+
                 <label>Description</label>
                 <textarea
                     name="description"

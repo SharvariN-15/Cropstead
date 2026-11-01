@@ -35,6 +35,7 @@
                         <th>Category</th>
                         <th>Price (₹)</th>
                         <th>Stock</th>
+                        <th>Unit</th>
                         <th>Description</th>
                         <th>Actions</th>
                     </tr>
@@ -47,7 +48,8 @@
                         <td>{{ product.Product_Name }}</td>
                         <td>{{ product.Category_Name or "Uncategorized" }}</td>
                         <td>₹{{ "%.2f"|format(product.Price) }}</td>
-                        <td>{{ product.Quantity }}</td>
+                        <td>{{ product.Quantity or 0 }}</td>
+                        <td>{{ product.Unit or "-" }}</td>
                         <td>{{ product.Description or "-" }}</td>
 
                         <td>
@@ -57,12 +59,7 @@
                             </a>
 
                             <form method="POST"
-                                  action="/products/delete/{{ product.Product_ID }}"
-                                  <form method="POST"
-      action="/products/delete/{{ product.Product_ID }}">
-    <button type="submit" class="delete-btn">Delete</button>
-</form>>
-
+                                  action="/products/delete/{{ product.Product_ID }}">
                                 <button type="submit" class="delete-btn">
                                     Delete
                                 </button>
@@ -72,7 +69,7 @@
 
                     {% else %}
                     <tr>
-                        <td colspan="7" class="empty-message">
+                        <td colspan="8" class="empty-message">
                             No products added yet. Click Add Product to begin.
                         </td>
                     </tr>

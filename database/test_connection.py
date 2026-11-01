@@ -1,26 +1,34 @@
 
 from db import get_db_connection
 
-connection = get_db_connection()
+def main():
+    connection = get_db_connection()
 
-if connection:
-    print("================================")
-    print(" CROPSTEAD DATABASE CONNECTED!")
-    print("================================")
+    if not connection:
+        print("Database connection failed!")
+        return
 
-    cursor = connection.cursor()
-    cursor.execute("SHOW TABLES")
-    tables = cursor.fetchall()
+    try:
+        print("CROPSTEAD DATABASE CONNECTED!")
 
-    print("\nAvailable Database Tables:\n")
+        cursor = connection.cursor()
+        cursor.execute("SELECT DATABASE()")
+        print("Connected database:", cursor.fetchone()[0])
 
-    for table in tables:
-        print(table[0])
+        cursor.execute("SHOW TABLES")
+        tables = cursor.fetchall()
 
-    print("\nTotal Tables:", len(tables))
+        print("\nAvailable Database Tables:")
+        for table in tables:
+            print(table[0])
 
-    cursor.close()
-    connection.close()
+        print("\nTotal Tables:", len(tables))
 
-else:
-    print("Database connection failed!")
+        cursor.close()
+
+    finally:
+        connection.close()
+
+
+if __name__ == "__main__":
+    main()
