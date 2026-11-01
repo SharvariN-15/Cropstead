@@ -1,5 +1,4 @@
 Flask
-mysql-connector-python
+PyMySQL
 python-dotenv
-gunicornPyMySQL
-
+gunicorn
